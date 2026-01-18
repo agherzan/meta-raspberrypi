@@ -1,0 +1,88 @@
+{
+    "description": "Poky - The Yocto Project testing distribution configurations and hardware test platforms",
+    "sources": {
+        "bitbake": {
+            "git-remote": {
+                "uri": "https://git.openembedded.org/bitbake",
+                "branch": "master",
+                "rev": "master"
+            }
+        },
+        "openembedded-core": {
+            "git-remote": {
+                "uri": "https://git.openembedded.org/openembedded-core",
+                "branch": "master",
+                "rev": "master"
+            }
+        },
+        "meta-yocto": {
+            "git-remote": {
+                "uri": "https://git.yoctoproject.org/meta-yocto",
+                "branch": "master",
+                "rev": "master"
+            }
+        },
+        "meta-raspberrypi": {
+            "git-remote": {
+                "uri": "https://github.com/agherzan/meta-raspberrypi.git",
+                "branch": "master",
+                "rev": "master"
+            }
+        }
+    },
+    "bitbake-setup": {
+        "configurations": [
+        {
+            "bb-layers": [
+                "openembedded-core/meta",
+                "meta-yocto/meta-poky",
+                "meta-raspberrypi"
+            ],
+            "setup-dir-name": "$distro-rpi-master",
+            "oe-fragments-one-of": {
+                "machine": {
+                    "description": "Target machines",
+                    "options": [
+                        { "name": "machine/raspberrypi-armv7", "description": "RaspberryPi Development Boards (32bit)" },
+                        { "name": "machine/raspberrypi-armv8", "description": "RaspberryPi Development Boards (64bit)" },
+                        { "name": "machine/raspberrypi-cm", "description": "RaspberryPi Compute Module (CM1) (32bit)" },
+                        { "name": "machine/raspberrypi-cm3", "description": "RaspberryPi Compute Module 3 (CM3) (32bit)" },
+                        { "name": "machine/raspberrypi-cm5-io-board", "description": "Raspberry Pi Compute Module 5 IO Board (64bit)" },
+                        { "name": "machine/raspberrypi", "description": "RaspberryPi Development Board (32bit)" },
+                        { "name": "machine/raspberrypi0-2w-64", "description": "RaspberryPi0 2 Wifi Development Board (64bit)" },
+                        { "name": "machine/raspberrypi0-2w", "description": "RaspberryPi0 2 Wifi Development Board (32bit)" },
+                        { "name": "machine/raspberrypi0-wifi", "description": "RaspberryPi Zero WiFi Development Board (32bit)" },
+                        { "name": "machine/raspberrypi0", "description": "RaspberryPi Zero Development Board (32bit)" },
+                        { "name": "machine/raspberrypi2-64", "description": "RaspberryPi 2 V1.2 Development Board (64bit)" },
+                        { "name": "machine/raspberrypi2", "description": "RaspberryPi 2 Development Board (32bit)" },
+                        { "name": "machine/raspberrypi3-64", "description": "RaspberryPi 3 Development Board (64bit)" },
+                        { "name": "machine/raspberrypi3", "description": "RaspberryPi 3 Development Board (32bit)" },
+                        { "name": "machine/raspberrypi4-64", "description": "RaspberryPi 4 Development Board (64bit)" },
+                        { "name": "machine/raspberrypi4", "description": "RaspberryPi 4 Development Board (32bit)" },
+                        { "name": "machine/raspberrypi5", "description": "RaspberryPi 5 Development Board (64bit)" }
+                    ]
+                },
+                "distro": {
+                    "description": "Target distributions",
+                    "options": [
+                        { "name": "distro/poky", "description": "Yocto Project Reference Distro" },
+                        { "name": "distro/poky-altcfg", "description": "Poky alternative with systemd as init manager" }
+                    ]
+                }
+            },
+            "configurations": [
+                {
+                    "name": "poky",
+                    "description": "Poky - The Yocto Project testing distribution"
+                },
+                {
+                    "name": "poky-with-sstate",
+                    "description": "Poky - The Yocto Project testing distribution with internet sstate acceleration. Use with caution as it requires a completely robust local network with sufficient bandwidth.",
+                    "oe-fragments": ["oe-core/yocto/sstate-mirror-cdn"]
+                }
+            ]
+        }
+        ]
+    },
+    "version": "1.0"
+}

@@ -19,6 +19,9 @@ RDEPENDS:${PN} += " \
     python3-pycryptodomex \
     openssl \
     xxd \
+"
+
+RDEPENDS:${PN}:append:class-target = " \
     pciutils \
 "
 
@@ -56,6 +59,15 @@ do_install() {
     install -D ${S}/rpi-eeprom-update-default ${D}${sysconfdir}/default/rpi-eeprom-update
 }
 
+do_install:class-native() {
+    install -d ${D}${bindir}
+    # rpi-eeprom-config is a Python script with "#!/usr/bin/env python3".
+    # Consumers invoking it must inherit python3native (or use ${PYTHON}) to
+    # run it with the native Python and modules from the native sysroot.
+    install -m 0755 ${S}/rpi-eeprom-config ${D}${bindir}
+    install -m 0755 ${S}/rpi-eeprom-digest ${D}${bindir}
+}
+
 FILES:${PN} += "${base_libdir}/firmware/raspberrypi/bootloader-*"
 
 INHIBIT_PACKAGE_STRIP = "1"
@@ -66,4 +78,6 @@ INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
 # need to disable arch check for it otherwise it cannot packed.
 QAPATHTEST[arch] = ""
 
-COMPATIBLE_MACHINE = "raspberrypi4|raspberrypi4-64|raspberrypi5"
+COMPATIBLE_MACHINE:class-target = "raspberrypi4|raspberrypi4-64|raspberrypi5"
+
+BBCLASSEXTEND = "native"

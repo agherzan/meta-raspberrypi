@@ -16,6 +16,14 @@ SRC_URI = " \
 SRCREV = "47a606a66c49b27ab0b2e0eeb94b83af7c2dfb0b"
 PV = "v2026.12.02.1-2712"
 
+# Upstream tags look like:
+#   v2026.12.02.1-2712
+#   v2026.10.30-2711-0138c0
+#   v2025.12.08-2711-138c0
+#
+# Keep "v" in the capture: PV carries it.
+UPSTREAM_CHECK_GITTAGREGEX = "^(?P<pver>v\d{4}\.\d{2}\.\d{2}(?:\.\d+)?-(?:2711|2712)(?:-[0-9a-f]+)?)$"
+
 RDEPENDS:${PN} += " \
     coreutils \
     python3 \

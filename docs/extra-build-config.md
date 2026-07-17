@@ -409,6 +409,22 @@ discovered via all 1-Wire busses check the interface with this command
 
 `ls /sys/bus/w1/devices/`
 
+## Audio BCM2835 sound support
+
+Audio driver for BCM2835 depends on the 'snd_bcm2835' module, loaded by
+adding `dtparam=audio=on` to `config.txt` when `ENABLE_AUDIO_BCM2835` is set
+to "1".
+
+This is enabled by default on `raspberrypi3-64` and the machines including its
+configuration (such as `raspberrypi0-2w-64`). To disable the audio support,
+for instance to keep the PWM lines available or to use another audio codec,
+set it in `local.conf`
+
+    ENABLE_AUDIO_BCM2835 = "0"
+
+A derived machine can also set `ENABLE_AUDIO_BCM2835 ?= "0"` before including
+the `raspberrypi3-64.conf` configuration.
+
 ## Manual additions to config.txt
 
 The `RPI_EXTRA_CONFIG` variable can be used to manually add additional lines to

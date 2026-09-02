@@ -15,6 +15,7 @@
 * raspberrypi5
 * raspberrypi-cm (dummy alias for raspberrypi)
 * raspberrypi-cm3
+* raspberrypi-cm4-io-board (64 bit kernel & userspace)
 
 Note: The raspberrypi2-64 machine includes 64-bit support for Raspberry Pi 2B
 V1.2.

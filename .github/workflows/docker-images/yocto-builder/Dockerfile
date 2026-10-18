@@ -5,7 +5,9 @@
 FROM ubuntu:22.04
 
 ARG DEBIAN_FRONTEND="noninteractive"
-RUN apt-get update -q -y
+# Drop dpkg's progress output, which floods the CI logs
+RUN echo 'Dpkg::Use-Pty "0";' > /etc/apt/apt.conf.d/99-no-pty
+RUN apt-get update -qq
 RUN apt-get install -y eatmydata
 
 # Yocto/OE build host dependencies

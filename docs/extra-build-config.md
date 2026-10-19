@@ -172,15 +172,21 @@ be overridden to select the exact kernel image type (eg. zImage) and u-boot
 command (eg. bootz) to be used.
 
 To operate correctly, U-Boot requires `enable_uart=1` in `config.txt` file for
-the following boards:
-* Raspberry Pi Zero W
-* Raspberry Pi 3 32-bit
-* Raspberry Pi 3 64-bit
-* Raspberry Pi 4 32-bit
-* Raspberry Pi 4 64-bit
+the following machines:
+* `raspberrypi0-wifi`
+* `raspberrypi0-2w`
+* `raspberrypi0-2w-64`
+* `raspberrypi2-64`
+* `raspberrypi3`
+* `raspberrypi3-64`
+* `raspberrypi4`
+* `raspberrypi4-64`
+* `raspberrypi-cm3`
+* `raspberrypi-armv8`
 
-It means that, for those boards, `RPI_USE_U_BOOT = "1"` is not compatible with
-`ENABLE_UART = "0"`.
+For these machines, `RPI_USE_U_BOOT = "1"` is not compatible with
+`ENABLE_UART = "0"`. When `ENABLE_UART` is left unset, `rpi-config`
+automatically adds `enable_uart=1` to `config.txt`.
 
 ## Image with Initramfs
 

@@ -23,8 +23,8 @@ PV = "20240709-2~bpo12+1+rpt4"
 
 INHIBIT_DEFAULT_DEPS = "1"
 
-do_configure[noexec] = "1"
-do_compile[noexec] = "1"
+do_configure[noexec] = True
+do_compile[noexec] = True
 
 # The minimal firmware doesn't work with Raspberry Pi 5, so default to the
 # standard firmware

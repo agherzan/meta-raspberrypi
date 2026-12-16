@@ -58,7 +58,7 @@ do_install() {
 FILES:${PN} += "${base_libdir}/firmware/raspberrypi/bootloader-*"
 
 INHIBIT_PACKAGE_STRIP = "1"
-INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
+INHIBIT_PACKAGE_DEBUG_SPLIT = True
 
 # vl805 tool sources are not available (yet), as it comes as a precompiled
 # binary only. It has ARM architecture whereas target machine is Aarch64. We

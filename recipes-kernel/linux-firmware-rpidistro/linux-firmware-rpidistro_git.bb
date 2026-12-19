@@ -21,10 +21,10 @@ SRC_URI = "git://github.com/RPi-Distro/firmware-nonfree;branch=bookworm;protocol
 SRCREV = "c91cd2804cf7463aab913e7247c176049f16bbd6"
 PV = "20240709-2~bpo12+1+rpt4"
 
-INHIBIT_DEFAULT_DEPS = "1"
+INHIBIT_DEFAULT_DEPS = True
 
-do_configure[noexec] = "1"
-do_compile[noexec] = "1"
+do_configure[noexec] = True
+do_compile[noexec] = True
 
 # The minimal firmware doesn't work with Raspberry Pi 5, so default to the
 # standard firmware

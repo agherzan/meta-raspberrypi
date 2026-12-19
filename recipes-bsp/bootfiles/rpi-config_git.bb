@@ -14,7 +14,7 @@ SRC_URI = "git://github.com/Evilpaul/RPi-config.git;protocol=https;branch=master
 
 PR = "r5"
 
-INHIBIT_DEFAULT_DEPS = "1"
+INHIBIT_DEFAULT_DEPS = True
 
 PITFT = "${@bb.utils.contains("MACHINE_FEATURES", "pitft", "1", "0", d)}"
 PITFT22 = "${@bb.utils.contains("MACHINE_FEATURES", "pitft22", "1", "0", d)}"

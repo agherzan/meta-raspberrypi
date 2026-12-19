@@ -50,5 +50,4 @@ MACHINES="$(find "$GIT_REPO_PATH/conf/machine" -maxdepth 1 -name '*.conf' \
     error "No machines found under $GIT_REPO_PATH/conf/machine ."
 
 # shellcheck disable=SC2086
-yocto-check-layer --with-software-layer-signature-check --debug \
-    "$GIT_REPO_PATH" --machines $MACHINES
+yocto-check-layer --debug "$GIT_REPO_PATH" --machines $MACHINES

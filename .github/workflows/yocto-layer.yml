@@ -14,36 +14,82 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  yocto-check-layer:
-    name: Validate with yocto-check-layer
+  changes:
+    name: Check changes
     runs-on: [self-hosted, Linux]
+    outputs:
+      any_changed: ${{ steps.changed.outputs.any_changed }}
+      dynamic_changed: ${{ steps.changed.outputs.dynamic_changed }}
     steps:
       - name: Checkout the code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Check for Yocto relevant changes
-        id: changed-files-specific
+      - name: Check for changes
+        id: changed
         uses: ./.github/actions/changed-files
+  yocto-check-layer:
+    name: yocto-check-layer (${{ matrix.variant }})
+    needs: changes
+    if: ${{ !cancelled() }}
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [core, dynamic]
+    runs-on: [self-hosted, Linux]
+    steps:
+      - name: Fail when change detection failed
+        if: ${{ needs.changes.result != 'success' }}
+        run: |
+          echo "Change detection job failed."
+          exit 1
+      - name: Check if variant is needed
+        id: gate
+        if: ${{ needs.changes.result == 'success' }}
+        env:
+          VARIANT: ${{ matrix.variant }}
+          ANY_CHANGED: ${{ needs.changes.outputs.any_changed }}
+          DYNAMIC_CHANGED: ${{ needs.changes.outputs.dynamic_changed }}
+        run: |
+          case "$VARIANT" in
+            core)
+              needed="$ANY_CHANGED"
+              ;;
+            dynamic)
+              needed="$DYNAMIC_CHANGED"
+              ;;
+            *)
+              echo "Unknown variant: $VARIANT" >&2
+              exit 1
+              ;;
+          esac
+          echo "needed=$needed" >> "$GITHUB_OUTPUT"
+      - name: Checkout the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: ${{ steps.gate.outputs.needed == 'true' }}
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - name: Build the yocto-builder image
         id: docker
         uses: ./.github/actions/docker-build
+        if: ${{ steps.gate.outputs.needed == 'true' }}
         with:
           docker_image: yocto-builder
-        if: steps.changed-files-specific.outputs.any_changed == 'true'
       - name: Run yocto-check-layer
+        if: ${{ steps.gate.outputs.needed == 'true' }}
         run: |
           docker run --rm --security-opt apparmor=unconfined \
             --label "meta-raspberrypi-ci.runner=$RUNNER_NAME" \
             -v "$GITHUB_WORKSPACE:/work:ro" \
             --env "BASE_REF=$GITHUB_BASE_REF" \
+            --env "CHECK_LAYER_VARIANT=${{ matrix.variant }}" \
             "${{ steps.docker.outputs.image }}" \
             /entrypoint-yocto-check-layer.sh
-        if: steps.changed-files-specific.outputs.any_changed == 'true'
       - name: Cleanup CI docker containers and images
         uses: ./.github/actions/docker-cleanup
-        if: always()
+        if: ${{ always() && steps.gate.outputs.needed == 'true' }}
       - name: Cleanup dangling docker images
         uses: ./.github/actions/docker-clean-dangling
-        if: always()
+        if: ${{ always() && steps.gate.outputs.needed == 'true' }}

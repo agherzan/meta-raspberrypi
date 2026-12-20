@@ -8,6 +8,9 @@ outputs:
   any_changed:
     description: "'true' if the PR touches a file relevant to Yocto builds"
     value: ${{ steps.check.outputs.any_changed }}
+  dynamic_changed:
+    description: "'true' if the PR touches files relevant to the dynamic layer check"
+    value: ${{ steps.check.outputs.dynamic_changed }}
 
 runs:
   using: "composite"
@@ -36,17 +39,34 @@ runs:
           'recipes-*'
           'wic/*'
         )
+        dynamic_patterns=(
+          '.github/actions/changed-files/action.yml'
+          '.github/workflows/docker-images/yocto-builder/entrypoint-yocto-check-layer.sh'
+          '.github/workflows/yocto-layer.yml'
+          'conf/layer.conf'
+          'dynamic-recipes/*'
+        )
 
         files="$(git diff --no-renames --name-only HEAD^1 HEAD)"
         any_changed=false
+        dynamic_changed=false
         while read -r f; do
           for p in "${patterns[@]}"; do
             # shellcheck disable=SC2053
             if [[ $f == $p ]]; then
               echo "Relevant change: $f"
               any_changed=true
-              break 2
+              break
+            fi
+          done
+          for p in "${dynamic_patterns[@]}"; do
+            # shellcheck disable=SC2053
+            if [[ $f == $p ]]; then
+              echo "Dynamic-relevant change: $f"
+              dynamic_changed=true
+              break
             fi
           done
         done <<< "$files"
         echo "any_changed=$any_changed" >> "$GITHUB_OUTPUT"
+        echo "dynamic_changed=$dynamic_changed" >> "$GITHUB_OUTPUT"

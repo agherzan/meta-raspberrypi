@@ -482,23 +482,18 @@ Audio capture on ReSpeaker 2 / 4 / 6 Mics Pi HAT from Seeed Studio is very noisy
 
 ## Support for RTC devices
 
-The RaspberryPi boards don't feature an RTC module and the machine
-configurations provided in this BSP layer have this assumption (until, if at
-all, some later boards will come with one).
+Most Raspberry Pi boards have no onboard RTC, so `rpi-base.inc` opts out of the
+`rtc` machine feature. The `raspberrypi5` and `raspberrypi-cm5-io-board` machine
+configurations enable it for their onboard RTC. To disable it on either machine,
+set `MACHINE_FEATURES:remove = "rtc"` in `local.conf`.
 
-`rtc` is handled as a `MACHINE_FEATURES` in the context of the build system
-which means that if an attached device is provided for which support is needed,
-the recommended way forward is to write a new machine configuration based on an
-existing one. Check the documentation for
-`MACHINE_FEATURES_BACKFILL_CONSIDERED` for how this is disabled for the
-relevant machines.
+For a board with an external RTC, use a custom machine configuration based on
+an existing one and remove `rtc` from `MACHINE_FEATURES_OPTED_OUT`:
 
-Even when `MACHINE_FEATURES` is tweaked to include the needed `rtc` string,
-make sure that your kernel configuration is supporting the attached device and
-the device tree is properly tweaked. Also, mind the runtime components that
-take advantage of your RTC device. You can do that by checking what is
-included/configured in the build system based on the inclusion of `rtc` in
-`MACHINE_FEATURES`.
+    MACHINE_FEATURES_OPTED_OUT:remove = "rtc"
+
+Make sure the kernel and device tree support the device, and check which
+runtime packages `rtc` enables.
 
 ## Raspberry Pi Distro VLC
 

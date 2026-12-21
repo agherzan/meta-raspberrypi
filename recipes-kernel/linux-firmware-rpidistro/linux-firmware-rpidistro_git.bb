@@ -13,7 +13,6 @@ LIC_FILES_CHKSUM = "\
 # license files will be copied from the fetched source.
 NO_GENERIC_LICENSE[binary-redist-Cypress-rpidistro] = "debian/copyright"
 NO_GENERIC_LICENSE[Synaptics-rpidistro] = "debian/copyright"
-LICENSE_FLAGS = "synaptics-killswitch"
 
 SRC_URI = "git://github.com/RPi-Distro/firmware-nonfree;branch=bookworm;protocol=https \
     file://0002-Default-all-RPi-43455-boards-to-standard-variant.patch \

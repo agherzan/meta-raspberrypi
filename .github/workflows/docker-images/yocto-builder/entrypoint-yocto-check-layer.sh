@@ -40,9 +40,6 @@ done
 
 # Build configuration
 printf "\n# ------ ci ------\n" >> conf/local.conf
-cat <<EOCONF >>conf/local.conf
-LICENSE_FLAGS_ACCEPTED = "synaptics-killswitch"
-EOCONF
 
 MACHINES="$(find "$GIT_REPO_PATH/conf/machine" -maxdepth 1 -name '*.conf' \
     -exec basename {} .conf \; | sort)"

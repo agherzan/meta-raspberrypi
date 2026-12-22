@@ -194,7 +194,7 @@ To build an initramfs image:
 
 * Set the yocto variables (e.g. in local.conf)
   - `INITRAMFS_IMAGE = "<name for your initramfs image>"`
-  - `INITRAMFS_IMAGE_BUNDLE = "1"`
+  - `INITRAMFS_IMAGE_BUNDLE = True`
   - `BOOT_SPACE = "1073741"`
   - `INITRAMFS_MAXSIZE = "315400"`
   - `IMAGE_FSTYPES:pn-${INITRAMFS_IMAGE} = "${INITRAMFS_FSTYPES}"`

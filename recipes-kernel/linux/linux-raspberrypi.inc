@@ -12,7 +12,7 @@ inherit siteinfo
 require recipes-kernel/linux/linux-yocto.inc
 
 SRC_URI += " \
-    ${@bb.utils.contains("INITRAMFS_IMAGE_BUNDLE", "1", "file://initramfs-image-bundle.cfg", "", d)} \
+    ${@'file://initramfs-image-bundle.cfg' if d.getBool('INITRAMFS_IMAGE_BUNDLE') else ''} \
     ${@bb.utils.contains("MACHINE_FEATURES", "vc4graphics", "file://vc4graphics.cfg", "", d)} \
     ${@bb.utils.contains("MACHINE_FEATURES", "wm8960", "file://wm8960.cfg", "", d)} \
     file://default-cpu-governor.cfg \

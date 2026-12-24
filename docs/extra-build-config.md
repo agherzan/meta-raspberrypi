@@ -495,6 +495,35 @@ an existing one and remove `rtc` from `MACHINE_FEATURES_OPTED_OUT`:
 Make sure the kernel and device tree support the device, and check which
 runtime packages `rtc` enables.
 
+## Raspberry Pi Distro ffmpeg
+
+The Raspberry Pi Distro implementation of ffmpeg is provided by the
+`rpidistro-ffmpeg` recipe, which depends on `v4l-utils` from
+`meta-openembedded/meta-oe`. To build it, the `meta-openembedded/meta-oe` layer
+must be included in your `bblayers.conf`.
+
+To select it as the ffmpeg provider, add the following to `local.conf`:
+
+    PREFERRED_PROVIDER_ffmpeg = "rpidistro-ffmpeg"
+    PREFERRED_PROVIDER_libav = "rpidistro-ffmpeg"
+    PREFERRED_PROVIDER_libpostproc = "rpidistro-ffmpeg"
+
+`ffplay` is not built by default. To build it, enable SDL2 support:
+
+    PACKAGECONFIG:append:pn-rpidistro-ffmpeg = " sdl2"
+
+When `rpidistro-ffmpeg` is selected together with the default `pipewire`
+distro feature and the `commercial` license flag, enabling SDL2 introduces a
+circular dependency: `rpidistro-ffmpeg` depends on `libsdl2`, which depends on
+`pipewire`, which depends on the preferred `rpidistro-ffmpeg`. Break the cycle
+by disabling either PipeWire support in SDL2 or FFmpeg support in PipeWire:
+
+    PACKAGECONFIG:remove:pn-libsdl2 = "pipewire"
+
+or
+
+    PACKAGECONFIG:remove:pn-pipewire = "ffmpeg"
+
 ## Raspberry Pi Distro VLC
 
 To enable Raspberry Pi Distro VLC, the `meta-openembedded/meta-multimedia` layer must be
@@ -513,12 +542,12 @@ MMAL is not enabled by default. To enable it add
 to `local.conf`. Adding `vlc` to `IMAGE_INSTALL` will then default to building the oe-core
 implementation of ffmpeg and the meta-openembedded/meta-multimedia implementation of VLC.
 The Raspberry Pi's Distro implementation of VLC with HW accelerated video decode through
-MMAL and the Raspberry PI's Distro implementation of ffmpeg. Can however be selected via:
+MMAL can however be selected via:
 
     PREFERRED_PROVIDER_vlc = "rpidistro-vlc"
-    PREFERRED_PROVIDER_ffmpeg = "rpidistro-ffmpeg"
-    PREFERRED_PROVIDER_libav = "rpidistro-ffmpeg"
-    PREFERRED_PROVIDER_libpostproc = "rpidistro-ffmpeg"
+
+To also use the Raspberry Pi Distro implementation of ffmpeg, see the
+Raspberry Pi Distro ffmpeg section above.
 
 Usage example: Start VLC with mmal_vout plugin and without an active display server.
 

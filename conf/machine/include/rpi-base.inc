@@ -169,8 +169,11 @@ def make_dtb_boot_files(d):
             #     DEPLOYDIR file: bcm2708-rpi-b.dtb
             #     destination: bcm2708-rpi-b.dtb
             return base
+        bb.warn('make_dtb_boot_files: ignoring unrecognised '
+                'KERNEL_DEVICETREE entry %r' % dtb)
+        return None
 
-    return ' '.join([transform(dtb) for dtb in alldtbs.split(' ') if dtb])
+    return ' '.join(filter(None, (transform(dtb) for dtb in alldtbs.split())))
 
 RPI_EXTRA_IMAGE_BOOT_FILES ?= " \
 	${@bb.utils.contains('RPI_USE_U_BOOT', '1', \

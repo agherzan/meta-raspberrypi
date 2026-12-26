@@ -109,6 +109,9 @@ local_conf_header:
     RPI_EXTRA_CONFIG = "dtoverlay=disable-bt"
 ```
 
+For serial login with SysVinit, also check the
+[UART configuration](https://meta-raspberrypi.readthedocs.io/en/latest/extra-build-config.html#enable-uart).
+
 Additional configurations can be layered by including extra kas files. For example,
 to enable runtime testing with `testimage`:
 

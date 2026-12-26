@@ -2,6 +2,10 @@ SUMMARY = "Installation scripts and binaries for the Raspberry Pi 4 EEPROM"
 DESCRIPTION = "This repository contains the rpi4/rpi5 bootloader and scripts \
 for updating it in the spi eeprom"
 LICENSE = "BSD-3-Clause AND LicenseRef-Broadcom-RPi"
+# conf/layervars.conf only applies to recipes in meta-raspberrypi. Keep the
+# custom license directory visible when devtool copies the recipe into the
+# workspace layer.
+LICENSE_PATH += "${LAYERDIR_meta-raspberrypi}/files/custom-licenses"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=a6c5149578a16272119f3f9c13d6549b"
 
 SRC_URI = " \

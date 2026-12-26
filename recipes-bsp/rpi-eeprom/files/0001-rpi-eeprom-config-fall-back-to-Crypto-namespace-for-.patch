@@ -1,4 +1,4 @@
-From 2b5dc1899785d8056f54e9cec1418ed66c37b2f9 Mon Sep 17 00:00:00 2001
+From 759b17404237a353eb305ec40508732661db6df7 Mon Sep 17 00:00:00 2001
 From: Andrei Gherzan <andrei@gherzan.com>
 Date: Sat, 19 Dec 2026 15:39:22 +0200
 Subject: [PATCH] rpi-eeprom-config: fall back to Crypto namespace for RSA
@@ -37,6 +37,3 @@ index 2514990..30129c9 100755
  
      arr = bytearray()
      f = open(infile,'r')
--- 
-2.43.0
-

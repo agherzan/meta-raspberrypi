@@ -13,8 +13,8 @@ SRC_URI = " \
     file://0001-rpi-eeprom-config-fall-back-to-Crypto-namespace-for-.patch \
 "
 
-SRCREV = "e25fc5dcb8eb072eafb745cd546c3d9f73d102b5"
-PV = "v2026.05.11-2712"
+SRCREV = "47a606a66c49b27ab0b2e0eeb94b83af7c2dfb0b"
+PV = "v2026.12.02.1-2712"
 
 RDEPENDS:${PN} += " \
     coreutils \

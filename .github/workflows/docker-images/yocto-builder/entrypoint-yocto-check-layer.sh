@@ -74,8 +74,12 @@ OPTIONAL_LAYERS_DIR="$TEMP_DIR/optional-layers"
 cd "$TEMP_DIR"
 
 for repo in $REPOS; do
-    log "Cloning $repo on branch $BASE_REF..."
-    git clone --depth 1 --branch "$BASE_REF" "$repo"
+    branch="$BASE_REF"
+    if [ "$repo" = "https://git.openembedded.org/bitbake" ]; then
+        branch="$(bitbake_branch "$BASE_REF")"
+    fi
+    log "Cloning $repo on branch $branch..."
+    git clone --depth 1 --branch "$branch" "$repo"
 done
 
 if [ "$CHECK_LAYER_VARIANT" = "dynamic" ]; then

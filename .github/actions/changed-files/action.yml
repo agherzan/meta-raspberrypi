@@ -29,6 +29,7 @@ runs:
           '.github/actions/*'
           '.github/workflows/docker-images/yocto-builder/*'
           '.github/workflows/docker-images/*.sh'
+          '.github/workflows/docker-images/*.py'
           '.github/workflows/yocto-builds.yml'
           '.github/workflows/yocto-layer.yml'
           'classes/*'
@@ -42,6 +43,7 @@ runs:
         dynamic_patterns=(
           '.github/actions/changed-files/action.yml'
           '.github/workflows/docker-images/yocto-builder/entrypoint-yocto-check-layer.sh'
+          '.github/workflows/docker-images/bitbake-branch.py'
           '.github/workflows/yocto-layer.yml'
           'conf/layer.conf'
           'dynamic-recipes/*'

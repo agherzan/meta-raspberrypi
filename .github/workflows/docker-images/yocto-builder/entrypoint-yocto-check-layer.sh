@@ -76,7 +76,7 @@ cd "$TEMP_DIR"
 for repo in $REPOS; do
     branch="$BASE_REF"
     if [ "$repo" = "https://git.openembedded.org/bitbake" ]; then
-        branch="$(bitbake_branch "$BASE_REF")"
+        branch="$(python3 "${GIT_REPO_PATH}/.github/workflows/docker-images/bitbake-branch.py" "$BASE_REF")" || exit 1
     fi
     log "Cloning $repo on branch $branch..."
     git clone --depth 1 --branch "$branch" "$repo"

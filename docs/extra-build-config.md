@@ -278,6 +278,19 @@ RaspberryPi 0 Wifi or 3 will have to explicitly set in local.conf:
 
     ENABLE_UART = "1"
 
+With SysVinit, the `raspberrypi4` and `raspberrypi4-64` machine configurations
+use the firmware's `serial0` alias for serial login. For example, disabling
+onboard Bluetooth moves the GPIO14/15 UART from `ttyS0` to `ttyAMA0`:
+
+    ENABLE_UART = "1"
+    RPI_EXTRA_CONFIG = "dtoverlay=disable-bt"
+
+The login prompt follows this change without an override. Set
+`SERIAL_CONSOLES` explicitly to use a different UART or disable serial login.
+
+If you previously added `ttyAMA0` with `SERIAL_CONSOLES:append` for
+`disable-bt`, remove that addition. `serial0` now selects the same UART.
+
 Ref.:
 * <https://github.com/raspberrypi/firmware/issues/553>
 * <https://github.com/RPi-Distro/repo/issues/22>

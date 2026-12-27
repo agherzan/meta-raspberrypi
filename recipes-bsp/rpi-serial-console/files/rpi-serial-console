@@ -1,0 +1,39 @@
+#!/bin/sh
+
+case "$1" in
+    start)
+        ;;
+    *)
+        exit 0
+        ;;
+esac
+
+# Minimal images may not include the Raspberry Pi udev rules.
+if [ -e /dev/serial0 ] || [ -L /dev/serial0 ]; then
+    exit 0
+fi
+
+if [ ! -r /proc/device-tree/aliases/serial0 ]; then
+    exit 0
+fi
+
+tree=$(readlink -f /proc/device-tree)
+alias=$(tr -d '\000' < /proc/device-tree/aliases/serial0)
+target="$tree$alias"
+
+for tty in /sys/class/tty/ttyAMA* /sys/class/tty/ttyS*; do
+    name=${tty##*/}
+    [ -c "/dev/$name" ] || continue
+    device=$(readlink -f "$tty/device") || continue
+
+    # Some kernels put a serial port device between the TTY and its UART.
+    while [ -n "$device" ] && [ "$device" != /sys/devices ] && [ "$device" != / ]; do
+        if [ -e "$device/of_node" ] && [ "$(readlink -f "$device/of_node")" = "$target" ]; then
+            ln -s "$name" /dev/serial0
+            exit 0
+        fi
+        device=${device%/*}
+    done
+done
+
+exit 0

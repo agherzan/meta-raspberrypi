@@ -501,6 +501,22 @@ an existing one and remove `rtc` from `MACHINE_FEATURES_OPTED_OUT`:
 Make sure the kernel and device tree support the device, and check which
 runtime packages `rtc` enables.
 
+## BCM43455 Wi-Fi firmware variant
+
+The `linux-firmware-rpidistro` recipe installs both the `standard` and
+`minimal` Cypress/Infineon BCM43455 SDIO Wi-Fi firmware variants. The
+`CYFMAC43455_SDIO_FIRMWARE` variable selects which variant is used for all
+BCM43455 board-specific firmware.
+
+The default is `standard`. The `minimal` is an alternative firmware that has
+been tuned to maximise the number of clients in AP mode while still supporting
+STA mode. Both variants remain installed in the image, but the selection is
+fixed at image build time.
+
+Example:
+
+    CYFMAC43455_SDIO_FIRMWARE = "minimal"
+
 ## Raspberry Pi Distro ffmpeg
 
 The Raspberry Pi Distro implementation of ffmpeg is provided by the

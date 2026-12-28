@@ -14,9 +14,7 @@ LIC_FILES_CHKSUM = "\
 NO_GENERIC_LICENSE[binary-redist-Cypress-rpidistro] = "debian/copyright"
 NO_GENERIC_LICENSE[Synaptics-rpidistro] = "debian/copyright"
 
-SRC_URI = "git://github.com/RPi-Distro/firmware-nonfree;branch=bookworm;protocol=https \
-    file://0002-Default-all-RPi-43455-boards-to-standard-variant.patch \
-"
+SRC_URI = "git://github.com/RPi-Distro/firmware-nonfree;branch=bookworm;protocol=https"
 SRCREV = "c91cd2804cf7463aab913e7247c176049f16bbd6"
 PV = "20240709-2~bpo12+1+rpt4"
 
@@ -25,12 +23,20 @@ INHIBIT_DEFAULT_DEPS = True
 do_configure[noexec] = True
 do_compile[noexec] = True
 
-# The minimal firmware doesn't work with Raspberry Pi 5, so default to the
-# standard firmware
-CYFMAC43455_SDIO_FIRMWARE ??= "minimal"
-CYFMAC43455_SDIO_FIRMWARE:raspberrypi5 ??= "standard"
+# The CYFMAC43455_SDIO_FIRMWARE variable controls which 43455 firmware
+# variant is selected through the cyfmac43455-sdio.bin symlink. Valid
+# values are "minimal" and "standard". The default is "standard".
+CYFMAC43455_SDIO_FIRMWARE ??= "standard"
 
 do_install() {
+    case "${CYFMAC43455_SDIO_FIRMWARE}" in
+        minimal|standard)
+            ;;
+        *)
+            bbfatal "Invalid CYFMAC43455_SDIO_FIRMWARE value '${CYFMAC43455_SDIO_FIRMWARE}'. Use 'minimal' or 'standard'."
+            ;;
+    esac
+
     install -d ${D}${nonarch_base_libdir}/firmware/brcm ${D}${nonarch_base_libdir}/firmware/cypress
 
     cp debian/copyright ${D}${nonarch_base_libdir}/firmware/copyright.firmware-nonfree-rpidistro
@@ -47,7 +53,19 @@ do_install() {
     done
 
     cp -R --no-dereference --preserve=mode,links -v debian/config/brcm80211/cypress/* ${D}${nonarch_base_libdir}/firmware/cypress/
-    ln -s cyfmac43455-sdio-${CYFMAC43455_SDIO_FIRMWARE}.bin ${D}${nonarch_base_libdir}/firmware/cypress/cyfmac43455-sdio.bin
+    ln -sfn cyfmac43455-sdio-${CYFMAC43455_SDIO_FIRMWARE}.bin ${D}${nonarch_base_libdir}/firmware/cypress/cyfmac43455-sdio.bin
+
+    # All board-specific links must resolve through the generic symlink so that
+    # CYFMAC43455_SDIO_FIRMWARE controls the firmware loaded on every board.
+    for link in ${D}${nonarch_base_libdir}/firmware/brcm/brcmfmac43455-sdio.*.bin; do
+        target=$(readlink "$link")
+        if [ "$target" != "../cypress/cyfmac43455-sdio.bin" ]; then
+            bbfatal "Unexpected 43455 firmware link '$link -> $target'; CYFMAC43455_SDIO_FIRMWARE would not apply to it"
+        fi
+    done
+    if [ "$(readlink ${D}${nonarch_base_libdir}/firmware/cypress/cyfmac43455-sdio.bin)" != "cyfmac43455-sdio-${CYFMAC43455_SDIO_FIRMWARE}.bin" ]; then
+        bbfatal "cyfmac43455-sdio.bin does not point to the selected CYFMAC43455_SDIO_FIRMWARE variant"
+    fi
 
     rm ${D}${nonarch_base_libdir}/firmware/cypress/README.txt
 

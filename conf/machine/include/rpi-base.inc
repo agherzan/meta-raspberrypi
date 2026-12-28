@@ -60,6 +60,7 @@ RPI_KERNEL_DEVICETREE_OVERLAYS ?= " \
     overlays/seeed-can-fd-hat-v2.dtbo \
     overlays/mcp3008.dtbo \
     overlays/miniuart-bt.dtbo \
+    overlays/ov5647.dtbo \
     overlays/pitft22.dtbo \
     overlays/pitft28-capacitive.dtbo \
     overlays/pitft28-resistive.dtbo \

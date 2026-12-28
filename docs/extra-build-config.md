@@ -452,17 +452,21 @@ Raspberry Pi does not have the unicam device ( Raspberry Pi Camera ) enabled by 
 Because this unicam device ( bcm2835-unicam ) as of now is used by libcamera opensource.
 So we have to explicitly enable it in local.conf.
 
+To enable a camera module, set the corresponding variable in local.conf:
+
+    RASPBERRYPI_CAMERA_V1 = "1"
+
+This adds the device tree overlay ov5647 ( Raspberry Pi Camera Module V1 sensor driver )
+to config.txt.
+
     RASPBERRYPI_CAMERA_V2 = "1"
 
-This will add the device tree overlay imx219 ( Raspberry Pi Camera Module V2 sensor driver 
-) to config.txt. Also, this will enable adding Contiguous Memory Allocation value in the 
-cmdline.txt.
-
-Similarly, the Raspberry Pi Camera Module v3 also has to be explicitly enabled in local.conf.
+This adds the device tree overlay imx219 ( Raspberry Pi Camera Module V2 sensor driver
+) to config.txt.
 
     RASPBERRYPI_CAMERA_V3 = "1"
 
-This will add the device tree overlay imx708 ( Raspberry Pi Camera Module V3 sensor driver ) 
+This adds the device tree overlay imx708 ( Raspberry Pi Camera Module V3 sensor driver )
 to config.txt.
 
 See:

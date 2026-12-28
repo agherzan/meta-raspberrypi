@@ -215,7 +215,14 @@ do_deploy() {
         echo "dtoverlay=${VC4DTBO}" >> $CONFIG
     fi
 
-    # Choose Camera Sensor to be used, default imx219 sensor
+    # Choose Camera Sensor to be used
+    # Enable Camera Module V1 (ov5647)
+    if [ "${RASPBERRYPI_CAMERA_V1}" = "1" ]; then
+        echo "# Enable OmniVision RaspberryPi Camera(ov5647)" >> $CONFIG
+        echo "dtoverlay=ov5647" >> $CONFIG
+    fi
+
+    # Enable Camera Module v2 (imx219)
     if [ "${RASPBERRYPI_CAMERA_V2}" = "1" ]; then
         echo "# Enable Sony RaspberryPi Camera(imx219)" >> $CONFIG
         echo "dtoverlay=imx219" >> $CONFIG
@@ -227,7 +234,7 @@ do_deploy() {
     #    echo "dtoverlay=imx477" >> $CONFIG
     #fi
 
-    # Choose Camera Sensor to be used, default imx708 sensor
+    # Enable Camera Module v3 (imx708)
     if [ "${RASPBERRYPI_CAMERA_V3}" = "1" ]; then
         echo "# Enable Sony RaspberryPi Camera(imx708)" >> $CONFIG
         echo "dtoverlay=imx708" >> $CONFIG

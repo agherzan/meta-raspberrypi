@@ -26,7 +26,8 @@ Yocto BSP layer for the Raspberry Pi boards - <http://www.raspberrypi.org/>.
 
 * Git repository web frontend:
   <https://github.com/agherzan/meta-raspberrypi>
-* Mailing list (yocto mailing list): <yocto@lists.yoctoproject.org>
+* Mailing list (yocto mailing list): <yocto-patches@lists.yoctoproject.org>
+  Check <https://www.yoctoproject.org/community/mailing-lists/> for more details.
 * Issues management (Github Issues):
   <https://github.com/agherzan/meta-raspberrypi/issues>
 * Documentation: <http://meta-raspberrypi.readthedocs.io/en/latest/>

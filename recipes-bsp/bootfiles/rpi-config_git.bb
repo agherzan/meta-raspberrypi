@@ -347,8 +347,8 @@ do_deploy:append:raspberrypi3-64() {
 }
 
 do_deploy:append() {
-    if grep -q -E '^.{80}.$' ${DEPLOYDIR}/${BOOTFILES_DIR_NAME}/config.txt; then
-        bbwarn "config.txt contains lines longer than 80 characters, this is not supported"
+    if grep -qE '^.{99,}$' ${DEPLOYDIR}/${BOOTFILES_DIR_NAME}/config.txt; then
+        bbwarn 'config.txt contains lines longer than 98 characters; the firmware ignores characters past this limit'
     fi
 }
 

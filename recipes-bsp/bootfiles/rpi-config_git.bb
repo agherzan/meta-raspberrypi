@@ -246,7 +246,7 @@ do_deploy() {
         echo "max_usb_current=1" >> $CONFIG
         echo "hdmi_group=2" >> $CONFIG
         echo "hdmi_mode=87" >> $CONFIG
-        echo "hdmi_cvt 1024 600 60 6 0 0 0" >> $CONFIG
+        echo "hdmi_cvt=1024 600 60 6 0 0 0" >> $CONFIG
         echo "hdmi_drive=1" >> $CONFIG
     fi
 

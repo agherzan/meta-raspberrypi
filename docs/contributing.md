@@ -84,7 +84,7 @@ sure to use the following formatting for the message subject:
 
 Then, for sending patches to the mailing list, you may use this command:
 
-    git send-email --to yocto@lists.yoctoproject.org <generated patch>
+    git send-email --to yocto-patches@lists.yoctoproject.org <generated patch>
 
 When patches are sent through the mailing list, the maintainer will include
 them in a GitHub pull request that will take the patches through the CI

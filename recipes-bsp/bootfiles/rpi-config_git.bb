@@ -306,7 +306,7 @@ do_deploy() {
 
     # Handle setup with armstub file
     if [ "${@bb.utils.contains("MACHINE_FEATURES", "armstub", "1", "0", d)}" = "1" ]; then
-        echo "\n# ARM stub configuration" >> $CONFIG
+        printf "\n# ARM stub configuration\n" >> $CONFIG
         echo "armstub=${ARMSTUB}" >> $CONFIG
         case "${ARMSTUB}" in
             *-gic.bin)

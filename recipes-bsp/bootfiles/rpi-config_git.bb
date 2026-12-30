@@ -302,7 +302,7 @@ do_deploy() {
     fi
 
     # Append extra config if the user has provided any
-    printf "${RPI_EXTRA_CONFIG}\n" >> $CONFIG
+    printf '%b\n' "${RPI_EXTRA_CONFIG}" >> $CONFIG
 
     # Handle setup with armstub file
     if [ "${@bb.utils.contains("MACHINE_FEATURES", "armstub", "1", "0", d)}" = "1" ]; then

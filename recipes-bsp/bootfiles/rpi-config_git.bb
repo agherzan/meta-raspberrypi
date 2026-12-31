@@ -228,12 +228,6 @@ do_deploy() {
         echo "dtoverlay=imx219" >> $CONFIG
     fi
 
-    # Choose Camera Sensor to be used, default imx477 sensor
-    #if [ "${RASPBERRYPI_HD_CAMERA}" = "1" ]; then
-    #    echo "# Enable Sony RaspberryPi Camera(imx477)" >> $CONFIG
-    #    echo "dtoverlay=imx477" >> $CONFIG
-    #fi
-
     # Enable Camera Module v3 (imx708)
     if [ "${RASPBERRYPI_CAMERA_V3}" = "1" ]; then
         echo "# Enable Sony RaspberryPi Camera(imx708)" >> $CONFIG
@@ -246,7 +240,7 @@ do_deploy() {
         echo "max_usb_current=1" >> $CONFIG
         echo "hdmi_group=2" >> $CONFIG
         echo "hdmi_mode=87" >> $CONFIG
-        echo "hdmi_cvt 1024 600 60 6 0 0 0" >> $CONFIG
+        echo "hdmi_cvt=1024 600 60 6 0 0 0" >> $CONFIG
         echo "hdmi_drive=1" >> $CONFIG
     fi
 
@@ -302,11 +296,11 @@ do_deploy() {
     fi
 
     # Append extra config if the user has provided any
-    printf "${RPI_EXTRA_CONFIG}\n" >> $CONFIG
+    printf '%b\n' "${RPI_EXTRA_CONFIG}" >> $CONFIG
 
     # Handle setup with armstub file
     if [ "${@bb.utils.contains("MACHINE_FEATURES", "armstub", "1", "0", d)}" = "1" ]; then
-        echo "\n# ARM stub configuration" >> $CONFIG
+        printf "\n# ARM stub configuration\n" >> $CONFIG
         echo "armstub=${ARMSTUB}" >> $CONFIG
         case "${ARMSTUB}" in
             *-gic.bin)
@@ -347,8 +341,8 @@ do_deploy:append:raspberrypi3-64() {
 }
 
 do_deploy:append() {
-    if grep -q -E '^.{80}.$' ${DEPLOYDIR}/${BOOTFILES_DIR_NAME}/config.txt; then
-        bbwarn "config.txt contains lines longer than 80 characters, this is not supported"
+    if grep -qE '^.{99,}$' ${DEPLOYDIR}/${BOOTFILES_DIR_NAME}/config.txt; then
+        bbwarn 'config.txt contains lines longer than 98 characters; the firmware ignores characters past this limit'
     fi
 }
 
